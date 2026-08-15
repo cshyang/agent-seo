@@ -99,16 +99,49 @@ def fact_date(fact):
     return parse_date(fact.get("as_of")) or parse_date(fact.get("observed_at"))
 
 
+def check_date(where, value, as_of, errors):
+    """Validate one date field: real calendar date, not later than as-of."""
+    when = parse_date(value)
+    if when is None:
+        errors.append(f"{where}: invalid date {value!r}")
+    elif as_of and when > as_of:
+        errors.append(f"{where}: date {when.isoformat()} is later than as-of {as_of.isoformat()}")
+    return when
+
+
 def semantic_checks(facts, sources, as_of, errors, warnings):
     scope = facts["scope"]
     window = scope and facts["lifecycle"]["freshness_window_days"]
     if sources["scope_id"] != facts["scope"]["id"]:
         errors.append(f"sources scope_id {sources['scope_id']!r} does not match facts scope.id {facts['scope']['id']!r}")
+    lifecycle = facts["lifecycle"]
+    created = check_date("lifecycle.created", lifecycle["created"], as_of, errors)
+    updated = check_date("lifecycle.updated", lifecycle["updated"], as_of, errors)
+    if created and updated and updated < created:
+        errors.append("lifecycle: updated is earlier than created")
+    seen_source_ids = set()
+    for src in sources["sources"]:
+        sid = src["id"]
+        if sid in seen_source_ids:
+            errors.append(f"source {sid}: duplicate source id")
+        seen_source_ids.add(sid)
+        captured = check_date(f"source {sid}: captured_at", src["captured_at"], as_of, errors)
+        published = check_date(f"source {sid}: published_at", src["published_at"], as_of, errors) \
+            if "published_at" in src else None
+        if captured and published and published > captured:
+            errors.append(f"source {sid}: published_at is later than captured_at")
     by_id = {s["id"]: s for s in sources["sources"]}
     fact_ids = {f["id"] for f in facts["facts"]}
     superseded = set()
+    seen_fact_ids = set()
     for fact in facts["facts"]:
         fid = fact["id"]
+        if fid in seen_fact_ids:
+            errors.append(f"fact {fid}: duplicate fact id")
+        seen_fact_ids.add(fid)
+        for field in ("observed_at", "as_of"):
+            if field in fact:
+                check_date(f"fact {fid}: {field}", fact[field], as_of, errors)
         for sid in fact["source_ids"]:
             if sid not in by_id:
                 errors.append(f"fact {fid}: cites unknown source_id {sid!r}")

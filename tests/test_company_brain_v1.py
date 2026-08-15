@@ -299,6 +299,86 @@ def test_lint_accepts_public_market_shared_scope_target(tmp_path):
     assert code == 0 and out["brains"] == 2 and not out["errors"] and not out["warnings"]
 
 
+# --- v1 fix: identity and date integrity -------------------------------------
+
+def test_duplicate_fact_ids_rejected(tmp_path):
+    facts = base_facts()
+    facts["facts"].append(fact(id="f1", predicate="positioning_policy"))
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("duplicate fact id" in e for e in out["errors"])
+
+
+def test_duplicate_source_ids_rejected(tmp_path):
+    sources = base_sources()
+    sources["sources"].append(dict(sources["sources"][0]))
+    code, out = validate(write_brain(tmp_path, sources=sources))
+    assert code == 1 and any("duplicate source id" in e for e in out["errors"])
+
+
+def test_lifecycle_rejects_non_calendar_date_strings(tmp_path):
+    facts = base_facts()
+    facts["lifecycle"].update(created="2026-02-30", updated="2026-99-99")
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("lifecycle.created: invalid date" in e for e in out["errors"]) \
+        and any("lifecycle.updated: invalid date" in e for e in out["errors"])
+
+
+def test_lifecycle_updated_before_created_rejected(tmp_path):
+    facts = base_facts()
+    facts["lifecycle"].update(created="2026-08-10", updated="2026-01-01")
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("updated is earlier than created" in e for e in out["errors"])
+
+
+def test_lifecycle_date_after_as_of_rejected(tmp_path):
+    facts = base_facts()
+    facts["lifecycle"].update(created="2026-01-01", updated="2026-12-31")
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("lifecycle.updated" in e and "later than as-of" in e
+                            for e in out["errors"])
+
+
+def test_source_non_calendar_date_rejected(tmp_path):
+    sources = base_sources(captured_at="2026-13-01")
+    code, out = validate(write_brain(tmp_path, sources=sources))
+    assert code == 1 and any("captured_at: invalid date" in e for e in out["errors"])
+
+
+def test_source_captured_after_as_of_rejected(tmp_path):
+    sources = base_sources(captured_at="2026-12-25")
+    code, out = validate(write_brain(tmp_path, sources=sources))
+    assert code == 1 and any("captured_at" in e and "later than as-of" in e
+                            for e in out["errors"])
+
+
+def test_source_published_after_captured_rejected(tmp_path):
+    sources = base_sources(captured_at="2026-08-01", published_at="2026-09-01")
+    code, out = validate(write_brain(tmp_path, sources=sources))
+    assert code == 1 and any("published_at is later than captured_at" in e
+                            for e in out["errors"])
+
+
+def test_fact_date_after_as_of_rejected(tmp_path):
+    facts = base_facts()
+    facts["facts"][0]["as_of"] = "2026-09-30"
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("fact f1: as_of" in e and "later than as-of" in e
+                            for e in out["errors"])
+
+
+def test_fact_non_calendar_date_rejected(tmp_path):
+    facts = base_facts()
+    facts["facts"][0]["as_of"] = "2026-13-45"
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("fact f1: as_of: invalid date" in e for e in out["errors"])
+
+
+def test_source_published_on_captured_date_accepted(tmp_path):
+    sources = base_sources(captured_at="2026-08-01", published_at="2026-08-01")
+    code, out = validate(write_brain(tmp_path, sources=sources))
+    assert code == 0 and not out["errors"]
+
+
 # --- bundle ------------------------------------------------------------------
 
 def bundle(brain, out):
