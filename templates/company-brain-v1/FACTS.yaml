@@ -1,0 +1,71 @@
+schema_version: 1
+scope:
+  id: example-client
+  kind: client
+  dataset: company-example
+  visibility: private
+  allowed_shared_scopes: []
+identity:
+  name: Northlight Coffee Co (fictitious template)
+  domain: https://www.example.com
+  description: Fictitious specialty coffee roaster and cafe used as the sanitized company-brain template.
+lifecycle:
+  created: 2026-08-15
+  updated: 2026-08-15
+  review_cadence: monthly
+  freshness_window_days: 90
+commercial_measurement:
+  qualified_enquiry: "Form or WhatsApp enquiry that names a service and a city"
+  enquiry_value: "Average order value per qualified enquiry"
+facts:
+  - id: example-industry
+    subject: example
+    predicate: operates_in_industry
+    value: Specialty coffee roasting and cafe operation.
+    basis: source
+    status: current
+    confidence: high
+    as_of: 2026-08-01
+    source_ids: [src-example-context]
+  - id: example-primary-market
+    subject: example
+    predicate: serves_market
+    value: City-centre offices and walk-in cafe trade in the home city.
+    basis: source
+    status: current
+    confidence: high
+    as_of: 2026-08-01
+    source_ids: [src-example-context]
+  - id: example-positioning-v1
+    subject: example
+    predicate: positioning_policy
+    value: Roaster-first framing for wholesale; cafe framing only for walk-in.
+    basis: source
+    status: superseded
+    confidence: medium
+    as_of: 2026-06-01
+    source_ids: [src-example-context]
+    supersedes: []
+    notes: Replaced by example-positioning-v2 after strategy review.
+  - id: example-positioning-v2
+    subject: example
+    predicate: positioning_policy
+    value: Wholesale roaster first, cafe second; keep trade and consumer funnels separate.
+    basis: source
+    status: current
+    confidence: high
+    as_of: 2026-08-01
+    source_ids: [src-example-context]
+    supersedes: example-positioning-v1
+  - id: example-expansion-hypothesis
+    subject: example
+    predicate: possible_second_city
+    value: A second-city cafe is plausible but commercially unconfirmed.
+    basis: model_hypothesis
+    status: unknown
+    confidence: low
+    as_of: 2026-08-01
+    source_ids: [src-example-context]
+knowledge_gaps:
+  - Approved monthly Ads budget is not documented.
+  - Wholesale versus cafe revenue split is not measured.
