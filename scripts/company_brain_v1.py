@@ -208,7 +208,7 @@ def market_checks(fact, sources_by_id, when, window, errors, warnings):
         if any(fresh(s) for s in cited):
             errors.append(f"fact {fid}: fresh model source cannot mask stale non-model evidence")
         else:
-            warnings.append(f"fact {fid}: no cited source evidence within freshness window")
+            errors.append(f"fact {fid}: no cited source evidence within freshness window")
 
 
 def validate_brain(brain_dir, as_of, errors, warnings):

@@ -188,11 +188,11 @@ def test_market_fact_requires_non_model_source(tmp_path):
     assert code == 1 and any("non-model source" in e for e in out["errors"])
 
 
-def test_market_fact_with_stale_source_evidence_warns(tmp_path):
+def test_market_fact_with_stale_source_evidence_rejected(tmp_path):
     facts = base_facts(kind="market", dataset="market-widgets")
     sources = base_sources(captured_at="2026-01-01")
     code, out = validate(write_brain(tmp_path, facts=facts, sources=sources))
-    assert code == 0 and any("freshness window" in w for w in out["warnings"])
+    assert code == 1 and any("freshness window" in e for e in out["errors"])
 
 
 def test_market_fact_stale_real_plus_fresh_model_rejected(tmp_path):
