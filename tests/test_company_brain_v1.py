@@ -195,6 +195,26 @@ def test_market_fact_with_stale_source_evidence_warns(tmp_path):
     assert code == 0 and any("freshness window" in w for w in out["warnings"])
 
 
+def test_market_fact_stale_real_plus_fresh_model_rejected(tmp_path):
+    facts = base_facts(kind="market", dataset="market-widgets")
+    facts["facts"][0]["source_ids"] = ["s-real", "s-model"]
+    sources = base_sources()
+    sources["sources"][0]["id"] = "s-real"
+    sources["sources"][0]["captured_at"] = "2026-01-01"
+    sources["sources"].append({"id": "s-model", "type": "file",
+                                "locator": "/x/llm.md", "authority": "model",
+                                "captured_at": "2026-08-01", "sensitivity": "internal"})
+    code, out = validate(write_brain(tmp_path, facts=facts, sources=sources))
+    assert code == 1 and any("cannot mask stale non-model" in e for e in out["errors"])
+
+
+def test_market_fact_with_fresh_real_source_accepted(tmp_path):
+    facts = base_facts(kind="market", dataset="market-widgets")
+    sources = base_sources(captured_at="2026-07-01")
+    code, out = validate(write_brain(tmp_path, facts=facts, sources=sources))
+    assert code == 0 and not out["errors"] and not out["warnings"]
+
+
 # --- supersedes --------------------------------------------------------------
 
 def test_valid_supersede_pair_accepted(tmp_path):
@@ -217,6 +237,32 @@ def test_supersedes_self_reference_rejected(tmp_path):
     facts["facts"][0]["supersedes"] = "f1"
     code, out = validate(write_brain(tmp_path, facts=facts))
     assert code == 1 and any("supersedes itself" in e for e in out["errors"])
+
+
+def test_supersedes_two_node_cycle_rejected(tmp_path):
+    facts = base_facts()
+    facts["facts"] = [
+        fact(id="f1", status="superseded", confidence="medium", as_of="2026-01-01",
+             supersedes="f2"),
+        fact(id="f2", status="superseded", confidence="medium", as_of="2026-02-01",
+             supersedes="f1"),
+    ]
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("supersession cycle" in e for e in out["errors"])
+
+
+def test_supersedes_three_node_cycle_rejected(tmp_path):
+    facts = base_facts()
+    facts["facts"] = [
+        fact(id="f1", status="superseded", confidence="medium", as_of="2026-01-01",
+             supersedes="f3"),
+        fact(id="f2", status="superseded", confidence="medium", as_of="2026-02-01",
+             supersedes="f1"),
+        fact(id="f3", status="superseded", confidence="medium", as_of="2026-03-01",
+             supersedes="f2"),
+    ]
+    code, out = validate(write_brain(tmp_path, facts=facts))
+    assert code == 1 and any("supersession cycle" in e for e in out["errors"])
 
 
 def test_superseded_fact_cannot_stay_current(tmp_path):

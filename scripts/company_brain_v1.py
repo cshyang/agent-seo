@@ -133,6 +133,7 @@ def semantic_checks(facts, sources, as_of, errors, warnings):
     by_id = {s["id"]: s for s in sources["sources"]}
     fact_ids = {f["id"] for f in facts["facts"]}
     superseded = set()
+    supersedes_edges = {}
     seen_fact_ids = set()
     for fact in facts["facts"]:
         fid = fact["id"]
@@ -168,25 +169,46 @@ def semantic_checks(facts, sources, as_of, errors, warnings):
                 errors.append(f"fact {fid}: supersedes unknown fact {target!r}")
             else:
                 superseded.add(target)
+                supersedes_edges.setdefault(fid, []).append(target)
     for fact in facts["facts"]:
         if fact["id"] in superseded and fact["status"] == "current":
             errors.append(f"fact {fact['id']}: superseded by another fact but still current")
+    # supersession must be acyclic: 1 = on current chain, 2 = fully checked
+    state = {}
+
+    def visit(node):
+        if state.get(node) == 1:
+            errors.append(f"fact {node}: supersession cycle detected")
+            return
+        if state.get(node) == 2:
+            return
+        state[node] = 1
+        for target in supersedes_edges.get(node, ()):
+            visit(target)
+        state[node] = 2
+
+    for start in supersedes_edges:
+        visit(start)
 
 
 def market_checks(fact, sources_by_id, when, window, errors, warnings):
+    """Current market facts need one citation that is BOTH non-model and fresh."""
     fid = fact["id"]
     if fact["basis"] not in ("source", "research"):
         errors.append(f"fact {fid}: current market facts require basis source or research")
     cited = [sources_by_id[s] for s in fact["source_ids"] if s in sources_by_id]
+
+    def fresh(src):
+        src_date = parse_date(src.get("published_at")) or parse_date(src.get("captured_at"))
+        return bool(when and src_date and (when - src_date).days <= window)
+
     if not any(s["authority"] != "model" for s in cited):
         errors.append(f"fact {fid}: current market facts must cite at least one non-model source")
-    fresh = False
-    for src in cited:
-        src_date = parse_date(src.get("published_at")) or parse_date(src.get("captured_at"))
-        if when and src_date and (when - src_date).days <= window:
-            fresh = True
-    if not fresh:
-        warnings.append(f"fact {fid}: no cited source evidence within freshness window")
+    elif not any(s["authority"] != "model" and fresh(s) for s in cited):
+        if any(fresh(s) for s in cited):
+            errors.append(f"fact {fid}: fresh model source cannot mask stale non-model evidence")
+        else:
+            warnings.append(f"fact {fid}: no cited source evidence within freshness window")
 
 
 def validate_brain(brain_dir, as_of, errors, warnings):
