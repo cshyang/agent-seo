@@ -46,14 +46,14 @@ def _post_json(url: str, body: bytes, headers: dict[str, str]) -> dict[str, Any]
         return json.load(response)
 
 
-def access_token(service_account: dict[str, Any]) -> str:
+def access_token(service_account: dict[str, Any], scope: str = SCOPE) -> str:
     now = int(time.time())
     header = _b64url(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
     claims = _b64url(
         json.dumps(
             {
                 "iss": service_account["client_email"],
-                "scope": SCOPE,
+                "scope": scope,
                 "aud": TOKEN_URL,
                 "iat": now,
                 "exp": now + 3600,
