@@ -1,6 +1,7 @@
 ---
 name: seo-content-drafting
-description: "Draft a page from an approved content brief around one defensible position backed by first-hand client evidence — research before drafting, receipts under claims, verified quotes, and sections cut rather than filled."
+description: >-
+  Draft a page from an approved content brief around one defensible position backed by first-hand client evidence — research before drafting, receipts under claims, verified quotes, and sections cut rather than filled. Requires a brief from seo-content-briefs; do not draft without one. For improving copy that already exists, use copy-editing instead of redrafting.
 version: 0.1.0
 tags: [seo, geo, content, drafting, e-e-a-t]
 ---

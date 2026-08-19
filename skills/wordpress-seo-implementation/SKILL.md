@@ -1,6 +1,7 @@
 ---
 name: wordpress-seo-implementation
-description: "Turn SEO report actions into safe WordPress implementation tasks: metadata, schema, internal links, target page fixes, content briefs, and rendered verification."
+description: >-
+  Turn SEO report actions into safe WordPress implementation tasks: metadata, schema, internal links, target page fixes, content briefs, and rendered verification. Also use when asked to 'implement this on WordPress' or 'fix the metadata.' Actions come from seo-report-generation or seo-site-audit; for conversion-side page problems, see cro.
 version: 0.1.3
 tags: [seo, wordpress, implementation, metadata, schema]
 ---

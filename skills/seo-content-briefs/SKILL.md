@@ -1,6 +1,7 @@
 ---
 name: seo-content-briefs
-description: "Turn a demand-validated report action into a content brief — and optionally a draft — with cannibalization checks, SERP-shaped outlines, GEO answer blocks, schema and internal-link requirements, and falsifiable acceptance criteria."
+description: >-
+  Turn a demand-validated report action into a content brief — and optionally a draft — with cannibalization checks, SERP-shaped outlines, GEO answer blocks, schema and internal-link requirements, and falsifiable acceptance criteria. Upstream: cluster and target URL from seo-keyword-clustering. Downstream: the page itself is written by seo-content-drafting.
 version: 0.1.0
 tags: [seo, geo, content, briefs, on-page]
 ---

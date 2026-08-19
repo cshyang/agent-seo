@@ -1,6 +1,7 @@
 ---
 name: dataforseo-seo-workflows
-description: "Use DataForSEO for SME SEO/GEO rank tracking, SERP blocker detection, local pack checks, opportunity validation, AI visibility, and quarterly refreshes with cost controls."
+description: >-
+  Use DataForSEO for SME SEO/GEO rank tracking, SERP blocker detection, local pack checks, opportunity validation, AI visibility, and quarterly refreshes with cost controls. Also use when asked to 'check rankings,' 'pull SERPs,' 'validate search volume,' or 'check the local pack.' Every pull is estimated first via scripts/dataforseo_cost_estimate.py, which also prints the API path. Post-process keyword sets with seo-keyword-clustering.
 version: 0.1.3
 tags: [seo, dataforseo, serp, rank-tracking, geo, local-seo]
 ---

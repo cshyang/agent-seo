@@ -1,6 +1,7 @@
 ---
 name: seo-keyword-clustering
-description: "Group validated keywords into page-level clusters by SERP overlap and intent, map each cluster to one existing or proposed URL, and detect cannibalization before a content brief is written."
+description: >-
+  Group validated keywords into page-level clusters by SERP overlap and intent, map each cluster to one existing or proposed URL, and detect cannibalization before a brief is written. Also use when asked to 'cluster these keywords,' 'group keywords,' 'map keywords to pages,' or when two pages compete for the same query. Pure post-processing — pulls no new data (see dataforseo-seo-workflows for pulls). Winning cluster feeds seo-content-briefs.
 version: 0.1.0
 tags: [seo, keywords, clustering, cannibalization, content-briefs]
 ---

@@ -1,6 +1,7 @@
 ---
 name: external-seo-enrichment
-description: "Use optional external SEO enrichment sources such as Common Crawl and Moz for source discovery, authority context, GEO citation research, and backlink sanity checks without turning them into default monthly KPIs."
+description: >-
+  Use optional external SEO enrichment sources such as Common Crawl and Moz for source discovery, authority context, GEO citation research, and backlink sanity checks without turning them into default monthly KPIs. Onboarding and quarterly research only — supports seo-competitor-analysis and seo-site-audit; never a monthly default.
 version: 0.1.1
 tags: [seo, backlinks, commoncrawl, moz, enrichment, geo]
 ---

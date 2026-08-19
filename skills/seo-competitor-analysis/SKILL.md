@@ -1,6 +1,7 @@
 ---
 name: seo-competitor-analysis
-description: "Turn the quarterly competitor gap and LLM Mentions pulls into a positioning decision: who actually competes for the client's money keywords, what they own, where the openings are, and the one thing to do about it."
+description: >-
+  Turn the quarterly competitor gap and LLM Mentions pulls into a positioning decision: who actually competes for the client's money keywords, what they own, where the openings are, and the one thing to do about it. Also use when a money keyword loses rank to an unknown domain, or when asked for a 'competitor gap' or 'who is beating us.' Quarterly by cost policy — pulls run via dataforseo-seo-workflows; backlink context via external-seo-enrichment.
 version: 0.1.0
 tags: [seo, geo, competitors, keyword-gap, llm-mentions, quarterly]
 ---

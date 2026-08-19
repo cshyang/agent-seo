@@ -1,6 +1,7 @@
 ---
 name: seo-client-onboarding
-description: "Establish stable client SEO/GEO reporting baselines: profile, goals, brand terms, lead quality, money keywords, GA4 events, local intent, competitors, and AI prompt panel."
+description: >-
+  Establish stable client SEO/GEO reporting baselines: profile, goals, brand terms, lead quality, money keywords, GA4 events, local intent, competitors, and AI prompt panel. Use before a client's first report or when rebuilding a broken baseline. For the first diagnostic itself, see seo-site-audit; for the recurring report, see seo-report-generation.
 version: 0.2.2
 tags: [seo, onboarding, reporting, client-config]
 ---

@@ -1,6 +1,7 @@
 ---
 name: seo-site-audit
-description: "Run a one-off SEO/GEO site audit at onboarding, for a prospect, or as a re-baseline: crawl and indexation, Core Web Vitals, on-page metadata, structured data, local presence, and AI citability, ending in a prioritized findings register and no more than three actions."
+description: >-
+  Run a one-off SEO/GEO site audit at onboarding, for a prospect, or as a re-baseline: crawl and indexation, Core Web Vitals, on-page metadata, structured data, local presence, and AI citability, ending in a prioritized findings register and no more than three actions. Also use when asked to 'audit this site,' 'why isn't this site ranking,' 'check my website,' or 'is this site healthy.' Not for recurring monthly reporting — see seo-report-generation. Route implementation of findings to wordpress-seo-implementation.
 version: 0.1.0
 tags: [seo, geo, audit, technical-seo, schema, local-seo]
 ---

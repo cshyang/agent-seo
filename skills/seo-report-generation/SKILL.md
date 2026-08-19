@@ -1,6 +1,7 @@
 ---
 name: seo-report-generation
-description: "Generate client-facing SME SEO/GEO monthly reports using fixed money keywords, GA4 enquiry events, GSC query data, DataForSEO rank/SERP/GEO data, and one-diagnosis discipline."
+description: >-
+  Generate client-facing SME SEO/GEO monthly reports using fixed money keywords, GA4 enquiry events, GSC query data, DataForSEO rank/SERP/GEO data, and one-diagnosis discipline. Deliberate monthly cadence, not ad hoc. For a one-off diagnostic see seo-site-audit; opportunities it surfaces flow to seo-keyword-clustering then seo-content-briefs.
 version: 0.3.0
 tags: [seo, geo, reporting, gsc, ga4, dataforseo]
 ---
