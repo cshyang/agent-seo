@@ -53,6 +53,12 @@ Check a generated markdown report for obvious delivery issues:
 python scripts/qa_report.py templates/sme-seo-report-template-v1.3.md --template
 ```
 
+Pull last month's Search Console queries (service account must be an Owner on the property):
+
+```bash
+python scripts/fetch_gsc.py --site sc-domain:example.com > gsc-last-month.csv
+```
+
 Classify a GSC export draft:
 
 ```bash
