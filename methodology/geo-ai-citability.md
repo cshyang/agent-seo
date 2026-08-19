@@ -64,3 +64,30 @@ For monthly reports, GEO findings should become one of these concrete actions:
 - Strengthen entity consistency across site, GBP, social, and key directories.
 
 Do not use unsupported exact correlation claims as client-facing facts unless independently verified and cited.
+
+## Query fan-out
+
+AI search does not answer the typed query alone: it generates several related queries under
+the hood, retrieves for each, and synthesizes across them. A page that answers one query
+narrowly loses to a site whose cluster covers the fan-out variants.
+
+Practice: when validating a Section 7 opportunity or scoping a brief, list the 5-10 queries
+the engine likely fans out to, and check the cluster (not the page) covers them.
+`skills/seo-keyword-clustering` output is the natural input for this check.
+
+## The visibility ladder
+
+Four rungs, each with different levers. Diagnose which rung a client is stuck on before
+prescribing — most GEO advice fails by applying rung-2 levers to a rung-4 problem.
+
+| Rung | Meaning | What governs it |
+| --- | --- | --- |
+| Retrieved | Model read the content, no citation | Crawlability, parseable structure, relevance |
+| Cited | Page appears as a source | Structure, statistics, clarity, freshness |
+| Mentioned | Brand named in the answer | Entity recognition; how the web talks about you |
+| Recommended | On the buyer's shortlist | Aggregate web consensus (reviews, forums, press) — largely independent of the client's own site |
+
+The A5 panel measures rungs 2-4; site fixes only move rungs 1-2. Rung 4 work is reviews and
+third-party presence, and belongs in report actions as such, not as content edits.
+
+Both concepts adapted from coreyhaines31/marketingskills `ai-seo` (MIT).
