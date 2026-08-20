@@ -1,0 +1,19 @@
+schema_version: 1
+scope_id: example-client
+sources:
+  - id: src-example-context
+    type: file
+    locator: templates/company-brain-v1/README.md
+    reference: Fictitious template operating context
+    authority: internal
+    captured_at: 2026-08-01
+    sensitivity: public
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - id: src-example-site
+    type: url
+    locator: https://www.example.com
+    authority: primary
+    captured_at: 2026-07-15
+    published_at: 2026-07-01
+    sensitivity: public
+    notes: Fictitious public website reference.

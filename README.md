@@ -95,6 +95,18 @@ Validate skill frontmatter:
 python scripts/validate_skills.py
 ```
 
+## Company Brain V1
+
+Each client, market, or playbook can carry a two-file company brain (`FACTS.yaml` + `SOURCES.yaml`). See `workflows/company-brain-v1.md` for scope separation, research-vs-LLM basis rules, and the freshness/supersedes model. Start from `templates/company-brain-v1/`; keep real brains in the private client workspace.
+
+```bash
+python scripts/company_brain_v1.py validate <brain-dir>
+python scripts/company_brain_v1.py lint <brains-root>
+python scripts/company_brain_v1.py bundle <brain-dir> --out <new-dir>
+```
+
+Python dependencies: `requirements-company-brain-v1.txt` (PyYAML, jsonschema).
+
 ## Data safety
 
 Do not commit:
